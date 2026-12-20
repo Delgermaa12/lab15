@@ -103,10 +103,22 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("percentOf: давтагдах бутархай")
+    void percentOfFractionalResult() {
+        assertEquals(33.3333, calc.percentOf(1, 3), 0.0001);
+    }
+
+    @Test
     @DisplayName("percentOf: сөрөг хувь")
     void percentOfNegativeValue() {
         assertEquals(-50.0, calc.percentOf(-1, 2), 0.0001);
         assertEquals(-50.0, calc.percentOf(1, -2), 0.0001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хоёр оролт сөрөг")
+    void percentOfBothInputsNegative() {
+        assertEquals(50.0, calc.percentOf(-1, -2), 0.0001);
     }
 
     @Test
