@@ -1,6 +1,7 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,63 @@ class CalculatorTest {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
-    //   - divide(10, 2) == 5
-    //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+    @Test
+    @DisplayName("multiply: эерэг тоонууд")
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    @DisplayName("multiply: 0-ээр үржүүлэх")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(0, 5));
+        assertEquals(0, calc.multiply(5, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг тоонууд")
+    void multiplyNegative() {
+        assertEquals(-12, calc.multiply(-3, 4));
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    @DisplayName("multiply: int overflow")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class,
+                () -> calc.multiply(Integer.MAX_VALUE, 2));
+        assertEquals(Integer.MAX_VALUE,
+                calc.multiply(Integer.MAX_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("divide: энгийн тохиолдол")
+    void divideBasic() {
+        assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: таслагдах хуваалт")
+    void divideTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(-7, 2));
+        assertEquals(3, calc.divide(7, 2));
+    }
+
+    @Test
+    @DisplayName("divide: 0-д хуваах")
+    void divideByZeroThrows() {
+        IllegalArgumentException ex =
+                assertThrows(IllegalArgumentException.class,
+                        () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 overflow")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class,
+                () -> calc.divide(Integer.MIN_VALUE, -1));
+        assertEquals(Integer.MIN_VALUE,
+                calc.divide(Integer.MIN_VALUE, 1));
+    }
 }
