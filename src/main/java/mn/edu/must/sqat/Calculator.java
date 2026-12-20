@@ -43,6 +43,10 @@ public final class Calculator {
         return a / b;
     }
 
+    /**
+     * Нэг тоо нөгөөгийн хэдэн хувь болохыг тооцно.
+     * Хуваарь 0 бол 0 буцаана.
+     */
     public double percentOf(int a, int b) {
         if (b == 0) {
             return 0;
