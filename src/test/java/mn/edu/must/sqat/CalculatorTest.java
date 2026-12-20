@@ -59,6 +59,8 @@ class CalculatorTest {
     void multiplyOverflowThrows() {
         assertThrows(ArithmeticException.class,
                 () -> calc.multiply(Integer.MAX_VALUE, 2));
+        assertThrows(ArithmeticException.class,
+                () -> calc.multiply(Integer.MIN_VALUE, -1));
         assertEquals(Integer.MAX_VALUE,
                 calc.multiply(Integer.MAX_VALUE, 1));
     }
